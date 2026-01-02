@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>POS Shadow</title>
+
+    <style>
+        /* =========================
+   GLOBAL DARK MODE
+========================= */
+        :root {
+            --bg: #0f0f0f;
+            --panel: #151515;
+            --tile: #1f1f1f;
+            --border: #2a2a2a;
+            --text: #f5f5f5;
+            --muted: #9a9a9a;
+            --accent: #cfa85f;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        /* =========================
+   APP SHELL
+========================= */
+        #app {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            height: 100vh;
+        }
+
+        /* =========================
+   POS GRID AREA
+========================= */
+        #pos {
+            padding: 16px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .tab {
+            background: var(--tile);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 6px 12px;
+            cursor: pointer;
+        }
+
+        .tab.active {
+            border-color: var(--accent);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(6, 1fr);
+            gap: 10px;
+            height: calc(100vh - 80px);
+        }
+
+        .tile {
+            background: var(--tile);
+            border: 1px dashed var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            font-size: 20px;
+        }
+
+        /* =========================
+   RIGHT PANEL (AG / RSP)
+========================= */
+        #side {
+            background: var(--panel);
+            border-left: 1px solid var(--border);
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .section {
+            margin-bottom: 20px;
+        }
+
+        .section h3 {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            color: var(--accent);
+        }
+
+        input,
+        select {
+            width: 100%;
+            background: var(--tile);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 8px;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+
+        <!-- LEFT: POS -->
+        <div id="pos">
+            <div class="tabs">
+                <div class="tab active">Espresso</div>
+                <div class="tab">Iced</div>
+                <div class="tab">Specialty</div>
+                <div class="tab">Pastry</div>
+                <div class="tab">Utilities</div>
+            </div>
+
+            <div class="grid">
+                <!-- 4 x 6 = 24 placeholders -->
+                <div class="tile">+</div>
+                <div class="tile">+</div>
+                <div class="tile">+</div>
+                <div class="tile">+</div>
+                <div class="tile">+</div>
+                <div class="tile">+</div>
+                <div class="tile">+</div>
+                <div class="tile">+</div>
+                <div class="tile">+</div>
+                <div class="tile">+</div>
+                <div class="tile">+</div>
+                <div class="tile">+</div>
+                <div class="tile">+</div>
+                <div class="tile">+</div>
+                <div class="tile">+</div>
+                <div class="tile">+</div>
+                <div class="tile">+</div>
+                <div class="tile">+</div>
+                <div class="tile">+</div>
+                <div class="tile">+</div>
+                <div class="tile">+</div>
+                <div class="tile">+</div>
+                <div class="tile">+</div>
+                <div class="tile">+</div>
+            </div>
+        </div>
+
+        <!-- RIGHT: AG / RSP -->
+        <div id="side">
+            <div class="section">
+                <h3>Product Intake</h3>
+                <input placeholder="Product name" />
+                <input placeholder="Custom display name" />
+                <select>
+                    <option>Sold per ea</option>
+                    <option>Sold per bag</option>
+                    <option>Sold per pack</option>
+                    <option>Sold per box</option>
+                </select>
+                <label>
+                    <input type="checkbox" /> Free Shipping
+                </label>
+            </div>
+
+            <div class="section">
+                <h3>RSP Calculator</h3>
+                <input placeholder="Vendor wholesale price" />
+                <input placeholder="Packaging cost" />
+                <select>
+                    <option>Round to whole</option>
+                    <option>.99 pricing</option>
+                    <option>.49 pricing</option>
+                </select>
+            </div>
+        </div>
+
+    </div>
+</body>
+
+</html>

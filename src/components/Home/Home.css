@@ -1,0 +1,227 @@
+.home-dashboard {
+    padding: 24px;
+    height: 100%;
+    overflow-y: auto;
+    background: var(--bg-deep, #0a0a0b);
+    color: var(--text-main, #e4e4e7);
+    animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.home-header {
+    margin-bottom: 32px;
+}
+
+.home-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0;
+    background: linear-gradient(135deg, #fff 0%, #a1a1aa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.current-date {
+    color: var(--text-dim, #71717a);
+    font-size: 1rem;
+    margin-top: 4px;
+}
+
+.home-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 24px;
+}
+
+.dashboard-card {
+    background: rgba(24, 24, 27, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.dashboard-card:hover {
+    border-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+    background: rgba(24, 24, 27, 0.6);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.card-header h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Card Specific Icons */
+.icon-gold {
+    color: #f59e0b;
+}
+
+.icon-blue {
+    color: #3b82f6;
+}
+
+.icon-purple {
+    color: #a855f7;
+}
+
+.icon-green {
+    color: #10b981;
+}
+
+.icon-orange {
+    color: #f97316;
+}
+
+/* Schedule Styling */
+.schedule-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.schedule-item:last-child {
+    border: none;
+}
+
+.day {
+    color: var(--text-dim, #71717a);
+    font-weight: 500;
+}
+
+.shift-info {
+    text-align: right;
+}
+
+.time {
+    display: block;
+    font-weight: 600;
+}
+
+.role {
+    font-size: 0.8rem;
+    color: var(--text-dim, #71717a);
+}
+
+/* Announcement Styling */
+.announcement-item {
+    background: rgba(255, 255, 255, 0.02);
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    border-left: 3px solid transparent;
+}
+
+.announcement-item.urgent {
+    border-left-color: #ef4444;
+}
+
+.announcement-item.standard {
+    border-left-color: #3b82f6;
+}
+
+.announcement-item h3 {
+    font-size: 0.95rem;
+    margin: 0 0 4px 0;
+}
+
+.announcement-item p {
+    font-size: 0.85rem;
+    color: var(--text-dim, #71717a);
+    margin: 0;
+}
+
+/* Upsell & Whats New */
+.card-column {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.upsell-item {
+    margin-bottom: 16px;
+}
+
+.upsell-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.benefit {
+    font-size: 0.75rem;
+    color: #10b981;
+    background: rgba(16, 185, 129, 0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.tip {
+    font-size: 0.85rem;
+    color: var(--text-dim, #71717a);
+    margin: 0;
+    font-style: italic;
+}
+
+/* Tips Styling */
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.flex-row {
+    display: flex;
+    gap: 24px;
+}
+
+.tip-box {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.02);
+    padding: 16px;
+    border-radius: 8px;
+}
+
+.tip-box h4 {
+    margin: 0 0 8px 0;
+    color: #f97316;
+}
+
+.tip-box p {
+    font-size: 0.9rem;
+    margin: 0;
+    line-height: 1.5;
+    color: var(--text-dim, #71717a);
+}
+
+@media (max-width: 768px) {
+    .flex-row {
+        flex-direction: column;
+    }
+
+    .home-header h1 {
+        font-size: 2rem;
+    }
+}

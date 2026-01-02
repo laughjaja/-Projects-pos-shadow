@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mutual Street Perks · Staff Hub</title>
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #fafafa;
+            color: #111;
+            padding: 24px;
+        }
+
+        h1 {
+            margin-bottom: 8px;
+        }
+
+        nav button {
+            margin-right: 6px;
+            padding: 6px 12px;
+            cursor: pointer;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #ddd;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            margin: 6px 0;
+            padding: 6px;
+        }
+
+        .ppg {
+            border: 1px solid #c9a24d;
+            background: #fffaf0;
+        }
+
+        .danger {
+            color: #b00000;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Mutual Street Perks · Staff Hub</h1>
+
+    <nav>
+        <button onclick="showTab('ann')">Announcements</button>
+        <button id="ppgTab" class="hidden" onclick="showTab('ppg')">PPG</button>
+        <button onclick="unlockPPG()">🔒</button>
+    </nav>
+
+    <!-- ANNOUNCEMENTS -->
+    <section id="ann">
+        <h2>Announcements & Shift Board</h2>
+
+        <div id="postArea" class="card hidden">
+            <input id="title" placeholder="Title">
+            <textarea id="body" placeholder="Details"></textarea>
+            <button onclick="post()">Post</button>
+        </div>
+
+        <div id="list"></div>
+    </section>
+
+    <!-- PPG OPS PANEL -->
+    <section id="ppg" class="hidden">
+        <h2>PPG · Ops Controls</h2>
+
+        <div class="card ppg">
+            <label>
+                <input type="checkbox" id="enablePosting">
+                Enable staff posting
+            </label>
+        </div>
+
+        <div class="card ppg">
+            <label>
+                <input type="checkbox" id="autoExpire">
+                Auto-expire after 7 days
+            </label>
+        </div>
+
+        <div class="card ppg danger" onclick="wipe()">
+            Clear all announcements
+        </div>
+
+        <button onclick="lockPPG()">Lock PPG</button>
+    </section>
+
+    <script>
+        const PPG_CODE = "2468";
+
+        let state = JSON.parse(localStorage.getItem("ppg_state")) || {
+            unlocked: false,
+            enablePosting: true,
+            autoExpire: false
+        };
+
+        let data = JSON.parse(localStorage.getItem("announcements")) || [];
+
+        function save() {
+            localStorage.setItem("ppg_state", JSON.stringify(state));
+            localStorage.setItem("announcements", JSON.stringify(data));
+        }
+
+        function showTab(id) {
+            document.querySelectorAll("section").forEach(s => s.classList.add("hidden"));
+            document.getElementById(id).classList.remove("hidden");
+        }
+
+        function unlockPPG() {
+            const c = prompt("PPG access only");
+            if (c === PPG_CODE) {
+                state.unlocked = true;
+                save();
+                boot();
+            }
+        }
+
+        function lockPPG() {
+            state.unlocked = false;
+            save();
+            boot();
+        }
+
+        function boot() {
+            document.getElementById("ppgTab").classList.toggle("hidden", !state.unlocked);
+            document.getElementById("postArea").classList.toggle("hidden", !state.enablePosting);
+            document.getElementById("enablePosting").checked = state.enablePosting;
+            document.getElementById("autoExpire").checked = state.autoExpire;
+            render();
+        }
+
+        function post() {
+            const t = title.value.trim();
+            const b = body.value.trim();
+            if (!t || !b) return;
+
+            data.unshift({ t, b, time: Date.now() });
+            title.value = body.value = "";
+            save();
+            render();
+        }
+
+        function render() {
+            const list = document.getElementById("list");
+            list.innerHTML = "";
+
+            const now = Date.now();
+            data = data.filter(a =>
+                !state.autoExpire || now - a.time < 604800000
+            );
+
+            data.forEach(a => {
+                const div = document.createElement("div");
+                div.className = "card";
+                div.innerHTML = `<strong>${a.t}</strong><br>${a.b}`;
+                list.appendChild(div);
+            });
+
+            save();
+        }
+
+        function wipe() {
+            if (confirm("Clear all announcements?")) {
+                data = [];
+                save();
+                render();
+            }
+        }
+
+        enablePosting.onchange = e => {
+            state.enablePosting = e.target.checked;
+            save();
+            boot();
+        };
+
+        autoExpire.onchange = e => {
+            state.autoExpire = e.target.checked;
+            save();
+            render();
+        };
+
+        boot();
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mutual Street Perks · Staff Hub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Mutual Street Perks · Staff Hub</h1>
+            <nav>
+                <button id="btn-ann">Announcements</button>
+                <button id="btn-media">Media Hub</button>
+                <button id="btn-pos">POS Shadow</button>
+                <button id="btn-ppg" class="hidden">PPG Ops</button>
+                <button id="btn-unlock" aria-label="Unlock PPG Access">🔒</button>
+            </nav>
+        </header>
+
+        <main>
+            <!-- ANNOUNCEMENTS SECTION -->
+            <section id="sec-ann">
+                <h2>Announcements & Shift Board</h2>
+                <div id="area-post" class="card hidden">
+                    <input type="text" id="inp-title" placeholder="Subject (e.g., Shift Change)">
+                    <textarea id="inp-body" placeholder="Details..."></textarea>
+                    <div style="display: flex; justify-content: flex-end;">
+                        <button id="btn-post" class="primary">Post Announcement</button>
+                    </div>
+                </div>
+                <div id="list-posts"></div>
+            </section>
+
+            <!-- MEDIA HUB SECTION -->
+            <section id="sec-media" class="hidden">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <h2>Media & Resources</h2>
+                    <button id="btn-add-media" class="primary hidden" style="padding: 4px 8px; font-size: 0.8rem;">+ Add
+                        Resource</button>
+                </div>
+                <div id="media-content"></div>
+            </section>
+
+            <!-- POS SHADOW SECTION -->
+            <section id="sec-pos" class="hidden">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <h2>POS Shadow · Menu Data</h2>
+                    <!-- Admin Tools -->
+                    <div id="pos-admin-tools" class="hidden">
+                        <button id="btn-upload-menu" class="secondary" style="font-size:0.8rem;">Upload Menu
+                            CSV</button>
+                        <input type="file" id="inp-menu-csv" class="hidden" accept=".csv">
+                        <button id="btn-toggle-builder" class="secondary"
+                            style="font-size:0.8rem; margin-left:8px;">Enable Builder</button>
+                    </div>
+                </div>
+
+                <!-- PLUMBING ONLY: Status Area -->
+                <div id="pos-status-area" style="margin-top: 24px;">
+                    <div class="empty-state">No Menu Data Loaded</div>
+                </div>
+
+                <!-- UI HIDDEN/DORMANT -->
+                <div id="pos-layout-container" class="hidden">
+                    <!-- Grid & Cart were here. Removed/Hidden for now. -->
+                </div>
+
+            </section>
+
+            <!-- PPG OPS SECTION -->
+            <section id="sec-ppg" class="hidden ppg-controls">
+                <h2>PPG · Ops Controls</h2>
+                <div style="margin-bottom: 24px;">
+                    <button id="btn-shift-notes" class="primary" style="width:100%">📌 Add Today's Shift Notes</button>
+                </div>
+                <div class="card">
+                    <label>
+                        <input type="checkbox" id="chk-enable-posting">
+                        Enable staff posting
+                    </label>
+                </div>
+                <div class="card">
+                    <label style="margin-bottom: 8px;">
+                        <input type="checkbox" id="chk-auto-expire">
+                        Auto-expire posts
+                    </label>
+                    <div style="padding-left: 28px;">
+                        <label style="font-weight: normal; font-size: 0.9rem;">
+                            Days to keep:
+                            <input type="number" id="inp-expire-days" value="7"
+                                style="width: 60px; display:inline-block; margin:0 0 0 8px; padding: 4px;">
+                        </label>
+                    </div>
+                </div>
+                <div class="card">
+                    <h2 style="color: var(--text-main); margin-bottom: 8px;">Data Safety</h2>
+                    <div style="display: flex; gap: 8px;">
+                        <button id="btn-export" class="secondary" style="flex:1">Export JSON</button>
+                        <button id="btn-import-trigger" class="secondary" style="flex:1">Import JSON</button>
+                    </div>
+                    <input type="file" id="inp-import-file" class="hidden" accept=".json">
+                </div>
+                <div class="card danger-zone" id="btn-wipe">
+                    <strong>Archive all announcements</strong>
+                    <div class="timestamp">Moves all current posts to archive (soft delete)</div>
+                </div>
+                <div style="margin-top: 24px;">
+                    <button id="btn-lock-ppg">Lock PPG Mode</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,235 @@
+:root {
+    --bg-core: #09090b;
+    /* Deep Zinc */
+    --bg-card: #18181b;
+    --bg-input: #27272a;
+
+    --text-primary: #f4f4f5;
+    --text-secondary: #a1a1aa;
+    --text-muted: #52525b;
+
+    --accent: #818cf8;
+    /* Indigo */
+    --accent-hover: #6366f1;
+
+    --status-red: #ef4444;
+    --status-amber: #f59e0b;
+    --status-green: #10b981;
+
+    --border: #3f3f46;
+    --radius: 6px;
+
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --font-ui: 'Inter', system-ui, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-core);
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    margin: 0;
+    padding: 20px;
+    line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    margin: 0;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+}
+
+.header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+.brand {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -0.05em;
+    font-size: 1.5rem;
+}
+
+.brand span {
+    color: var(--text-primary);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* --- Cards --- */
+.module-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: border-color 0.2s;
+}
+
+.module-card:focus-within {
+    border-color: var(--accent);
+}
+
+/* --- Inputs --- */
+label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    padding: 10px 12px;
+    border-radius: var(--radius);
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--accent);
+}
+
+.input-group {
+    display: flex;
+    gap: 12px;
+}
+
+.input-wrapper {
+    flex: 1;
+}
+
+/* --- Status Indicators --- */
+.status-indicator {
+    padding: 12px;
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.05);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    border-left: 4px solid var(--text-muted);
+}
+
+.status-indicator.red {
+    border-color: var(--status-red);
+    color: var(--status-red);
+    background: rgba(239, 68, 68, 0.1);
+}
+
+.status-indicator.amber {
+    border-color: var(--status-amber);
+    color: var(--status-amber);
+    background: rgba(245, 158, 11, 0.1);
+}
+
+.status-indicator.green {
+    border-color: var(--status-green);
+    color: var(--status-green);
+    background: rgba(16, 185, 129, 0.1);
+}
+
+/* --- Buttons --- */
+button {
+    cursor: pointer;
+    font-weight: 500;
+    padding: 10px 16px;
+    border-radius: var(--radius);
+    border: none;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+}
+
+.btn-secondary {
+    background: var(--bg-input);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+    border-color: var(--text-muted);
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--text-secondary);
+    padding: 4px 8px;
+    font-size: 0.8rem;
+}
+
+.price-presets {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.price-chip {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    color: var(--text-secondary);
+}
+
+.price-chip:hover {
+    border-color: var(--accent);
+    color: var(--text-primary);
+}
+
+/* --- Gate --- */
+.gate-section {
+    grid-column: 1 / -1;
+    background: rgba(129, 140, 248, 0.05);
+    border: 1px dashed var(--accent);
+}
+
+.gate-locked {
+    opacity: 0.5;
+    pointer-events: none;
+}

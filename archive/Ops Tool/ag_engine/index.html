@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AG · Commercial Decision Engine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header class="header-bar">
+        <div class="brand">AG <span>ENGINE</span></div>
+        <div class="meta">
+            <span class="status-indicator" style="padding: 4px 10px; font-size: 0.8rem;">Rate: $18.00/hr</span>
+        </div>
+    </header>
+
+    <main class="grid">
+
+        <!-- MODULE 1: INTAKE -->
+        <section class="module-card">
+            <h2>1. Product Intake</h2>
+            <div class="input-group">
+                <div class="input-wrapper">
+                    <label>Product Name</label>
+                    <input type="text" id="in-name" placeholder="Ethiopian Yirgacheffe">
+                </div>
+            </div>
+            <div class="input-group">
+                <div class="input-wrapper">
+                    <label>Vendor Cost ($)</label>
+                    <input type="number" id="in-cost" step="0.01" placeholder="15.00">
+                </div>
+                <div class="input-wrapper">
+                    <label>Unit/Size</label>
+                    <input type="text" id="in-size" placeholder="340g / 12oz">
+                </div>
+            </div>
+            <div class="input-wrapper">
+                <label>Category / Origin</label>
+                <select id="in-category">
+                    <option value="beans">Whole Bean Coffee</option>
+                    <option value="food">Bakery / Food</option>
+                    <option value="ingredient">Raw Ingredient</option>
+                    <option value="merch">Merchandise</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- MODULE 2: STRATEGY -->
+        <section class="module-card">
+            <h2>2. Selling Strategy</h2>
+            <div id="strategy-recommendation" class="status-indicator">
+                Waiting for intake...
+            </div>
+            <div class="input-wrapper">
+                <label>Strategy Override</label>
+                <select id="in-strategy">
+                    <option value="auto">Auto-Recommend</option>
+                    <option value="retail">Retail Item</option>
+                    <option value="recipe">Recipe Component</option>
+                    <option value="bundle">Bundle</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- MODULE 3: COST ENGINE -->
+        <section class="module-card">
+            <h2>3. Cost Engine</h2>
+            <div class="input-wrapper">
+                <label>Labor Allocation (mins/unit)</label>
+                <input type="number" id="in-labor-time" value="0" step="0.5">
+            </div>
+            <div class="input-wrapper">
+                <label>Packaging Cost ($)</label>
+                <input type="number" id="in-pack-cost" value="0.00" step="0.01">
+            </div>
+            <div class="input-wrapper">
+                <label>Overhead Proxy ($)</label>
+                <input type="number" id="in-overhead" value="0.00" step="0.01">
+            </div>
+            <hr style="border:0; border-top:1px solid var(--border); width:100%; margin:10px 0;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <label style="margin:0">Total Unit Cost</label>
+                <span id="out-total-cost"
+                    style="font-family:var(--font-mono); font-size:1.2rem; color:var(--text-primary)">$0.00</span>
+            </div>
+        </section>
+
+        <!-- MODULE 4: RSP CALCULATOR -->
+        <section class="module-card" style="grid-column: span 2;">
+            <h2>4. RSP Calculator</h2>
+            <div style="display:flex; gap:20px; align-items:flex-end;">
+                <div class="input-wrapper" style="flex:1">
+                    <label>Target Retail Price ($)</label>
+                    <input type="number" id="in-rsp" step="0.25"
+                        style="font-size:1.5rem; font-family:var(--font-mono);">
+                </div>
+                <div style="flex:1; text-align:right;">
+                    <div id="out-margin-percent" style="font-size:2rem; font-weight:700; font-family:var(--font-mono);">
+                        0%</div>
+                    <div id="out-margin-dollar" style="color:var(--text-secondary); font-family:var(--font-mono);">$0.00
+                        Margin</div>
+                </div>
+            </div>
+            <div class="price-presets">
+                <button class="price-chip" onclick="applyFormat('.99')">Ends in .99</button>
+                <button class="price-chip" onclick="applyFormat('.49')">Ends in .49</button>
+                <button class="price-chip" onclick="applyFormat('.00')">Whole Number</button>
+            </div>
+        </section>
+
+        <!-- MODULE 5 & 6 -->
+        <section class="module-card">
+            <h2>5/6. Guardrails</h2>
+            <div class="input-wrapper">
+                <label>Promo Discount (%)</label>
+                <input type="number" id="in-discount" placeholder="0">
+                <div id="promo-warning"
+                    style="font-size:0.8rem; color:var(--status-amber); margin-top:4px; min-height:1.2em;"></div>
+            </div>
+            <div class="input-wrapper"
+                style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
+                <label style="margin:0">Free Shipping?</label>
+                <input type="checkbox" id="in-shipping" style="width:auto;">
+            </div>
+        </section>
+
+        <!-- MODULE 7: THE GATE -->
+        <section class="module-card gate-section">
+            <h2>7. POS Readiness Gate</h2>
+            <div id="gate-summary"
+                style="font-family:var(--font-mono); font-size:0.85rem; color:var(--text-secondary); margin-bottom:16px;">
+                Complete all fields to generate approval.
+            </div>
+
+            <button id="btn-approve" class="btn-primary" style="width:100%;" disabled>APPROVE FOR POS</button>
+
+            <div class="input-wrapper" style="margin-top:16px;">
+                <label>POS Entry Notes</label>
+                <textarea id="out-pos-notes" rows="4" readonly
+                    style="font-family:var(--font-mono); font-size:0.8rem; color:var(--accent);"></textarea>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="engine.js"></script>
+</body>
+
+</html>

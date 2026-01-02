@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe Concept · NYC 1930s</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Crimson+Pro:ital,wght@0,300;1,300&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Ambient Overlay -->
+    <div class="grain-overlay"></div>
+
+    <!-- Navigation (Hidden/Soft) -->
+    <nav class="main-nav">
+        <a href="#menu" class="nav-link">Provisions</a>
+        <a href="#location" class="nav-link">Location</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="hero-content">
+            <h1 class="brand-title fade-in">The Public<br>Corner.</h1>
+            <p class="brand-subtitle fade-in delay-1">Est. 1932 · West Village</p>
+        </div>
+        <div class="hero-image-container fade-in delay-2">
+            <!-- Placeholder for "Empty Cafe Chair" - using a solid color block with mood for now if no image -->
+            <div class="mood-image-placeholder"></div>
+            <p class="caption">Winter light on Hudson St.</p>
+        </div>
+    </header>
+
+    <!-- Introduction -->
+    <section class="intro-section scroll-reveal">
+        <div class="container-narrow">
+            <p class="lead-text">
+                We believe in the dignity of a good cup of coffee and the quiet of the morning.
+                No rushing. Just bread, brass, and the sound of the city waking up.
+            </p>
+        </div>
+    </section>
+
+    <!-- Menu Section (The Object) -->
+    <section id="menu" class="menu-section scroll-reveal">
+        <div class="menu-card paper-texture">
+            <div class="menu-header">
+                <h2>Daily Provisions</h2>
+                <span class="date">Tuesday, December 31</span>
+            </div>
+
+            <div class="menu-category">
+                <h3>Coffee & Tea</h3>
+
+                <div class="menu-item">
+                    <div class="item-main">
+                        <span class="item-name">House Filter</span>
+                        <span class="item-leader"></span>
+                        <span class="item-price">4.00</span>
+                    </div>
+                    <div class="item-desc">Roasted locally. Dark cocoa notes.</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-main">
+                        <span class="item-name">Cortado</span>
+                        <span class="item-leader"></span>
+                        <span class="item-price">4.50</span>
+                    </div>
+                    <div class="item-desc">Equal parts espresso and textured milk. Served in glass.</div>
+                </div>
+            </div>
+
+            <div class="menu-category">
+                <h3>Bakery</h3>
+
+                <div class="menu-item">
+                    <div class="item-main">
+                        <span class="item-name">Sourdough Toast</span>
+                        <span class="item-leader"></span>
+                        <span class="item-price">6.00</span>
+                    </div>
+                    <div class="item-desc">Thick cut. Cultured butter, sea salt.</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-main">
+                        <span class="item-name">Olive Oil Cake</span>
+                        <span class="item-leader"></span>
+                        <span class="item-price">5.00</span>
+                    </div>
+                    <div class="item-desc">Citrus zest, dense crumb.</div>
+                </div>
+            </div>
+
+            <div class="menu-footer">
+                <p>Please order at the counter.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location / Footer -->
+    <section id="location" class="location-section scroll-reveal">
+        <div class="container-narrow">
+            <address>
+                124 Hudson Street<br>
+                New York, NY 10013
+            </address>
+            <p class="hours">
+                Mon—Fri · 7am—4pm<br>
+                Sat—Sun · 8am—3pm
+            </p>
+            <div class="footer-mark">© 1932—2025</div>
+        </div>
+    </section>
+
+    <script>
+        // Simple Interaction Script
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+
+</html>

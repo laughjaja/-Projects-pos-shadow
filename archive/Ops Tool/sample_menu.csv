@@ -1,0 +1,7 @@
+Item Name,Variation Name,Price,Category
+Drip Coffee,Small,2.50,Hot Coffee
+Drip Coffee,Large,3.00,Hot Coffee
+Latte,Regular,4.50,Espresso
+Latte,Large,5.50,Espresso
+Muffin,,3.75,Pastry
+Invalid Item,,InvalidPrice,Pastry
